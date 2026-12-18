@@ -1,25 +1,48 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="PeopleOS: lightweight HR & workforce management for startups and SMEs" width="100%">
+</p>
 
-<img src="docs/assets/banner.svg" alt="PeopleOS — HR & Workforce Management" width="100%">
+<h1 align="center">PeopleOS</h1>
 
-<h1>PeopleOS</h1>
-
-<p>
-  <a href="https://github.com/euron-sde-team/people-os/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/people-os?style=social&label=Star"></a>
-  <a href="https://github.com/euron-sde-team/people-os/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/people-os?style=flat&color=de3151"></a>
+<p align="center">
+  <img alt="Open source" src="https://img.shields.io/badge/open_source-%E2%9D%A4-0891b2?style=flat">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0e7490?style=flat"></a>
+  <img alt="React 19 + Vite" src="https://img.shields.io/badge/React_19_%2B_Vite-61DAFB?style=flat&logo=react&logoColor=black">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white">
+  <img alt="Python 3.12 + FastAPI" src="https://img.shields.io/badge/Python_3.12_%2B_FastAPI-009688?style=flat&logo=fastapi&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-29_passing-34d399?style=flat">
+  <br>
+  <a href="https://github.com/euron-sde-team/people-os/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/people-os?style=social&label=Star%20this%20repo"></a>
+  <a href="https://github.com/euron-sde-team/people-os/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/people-os?style=flat&color=0891b2"></a>
   <a href="https://github.com/euron-sde-team/people-os/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat"></a>
   <a href="https://euron.one/code-agent"><img alt="Built with Euron Code" src="https://img.shields.io/badge/built_with-Euron_Code-6d28d9?style=flat"></a>
 </p>
 
-</div>
+<p align="center">
+  <b><a href="#-what-it-does">What it does</a></b> ·
+  <b><a href="#%EF%B8%8F-screenshots">Screenshots</a></b> ·
+  <b><a href="#-quick-start">Quick start</a></b> ·
+  <b><a href="#-api">API</a></b> ·
+  <b><a href="#%EF%B8%8F-database-contract">Database contract</a></b> ·
+  <b><a href="#-tests">Tests</a></b> ·
+  <b><a href="#-architecture">Architecture</a></b>
+</p>
 
-Lightweight HR & workforce management for startups and SMEs — an employee
-directory, leave approval workflow, recruitment pipeline and performance
-reviews in one app.
+**PeopleOS** is a lightweight HR & workforce management platform for startups
+and SMEs — an employee directory, leave approval workflow, recruitment pipeline
+and performance reviews in one full-stack app.
 
 **Stack:** React 19 + Vite + TypeScript + Tailwind CSS 4 (frontend) · Python 3.12 + FastAPI + SQLAlchemy 2 + SQLite (backend)
 
-## Screenshots
+## ✨ What it does
+
+- **Employee directory** — people, departments, job titles, salary and status (active / on leave / resigned)
+- **Leave management** — requests with type (annual, sick, unpaid), approval workflow, reasons
+- **Recruitment pipeline** — job openings per department, candidates moving through applied → screening → interview → offer → hired
+- **Performance reviews** — review cycles with ratings and manager feedback
+- **Dashboard** — active headcount, departments, pending leave approvals, open positions
+
+## 🖼️ Screenshots
 
 | Dashboard | Employee Directory |
 |---|---|
@@ -33,15 +56,7 @@ reviews in one app.
 |---|
 | ![Reviews](docs/assets/screenshots/05-reviews.png) |
 
-## What it does
-
-- **Employee directory** — people, departments, job titles, salary and status (active / on leave / resigned)
-- **Leave management** — requests with type (annual, sick, unpaid), approval workflow, reasons
-- **Recruitment pipeline** — job openings per department, candidates moving through applied → screening → interview → offer → hired
-- **Performance reviews** — review cycles with ratings and manager feedback
-- **Dashboard** — active headcount, departments, pending leave approvals, open positions
-
-## Quick start
+## ⚡ Quick start
 
 ```bash
 # Backend (terminal 1)
@@ -59,7 +74,7 @@ Open http://localhost:5173 — the Vite dev server proxies `/api` to the backend
 The database is seeded on first start with 4 departments, 6 employees, 3 leave
 requests, 3 openings, 3 candidates and 3 reviews.
 
-## API
+## 🔌 API
 
 | Method | Path | Description |
 |--------|------|-------------|
@@ -77,7 +92,7 @@ requests, 3 openings, 3 candidates and 3 reviews.
 | PATCH | `/api/reviews/{id}` | Set rating + feedback, complete |
 | GET | `/api/dashboard` | Headline stats |
 
-## Database contract
+## 🗄️ Database contract
 
 | Table | Purpose |
 |-------|---------|
@@ -92,38 +107,65 @@ Validation: duplicate department names and duplicate employee emails are
 rejected; creating a leave request, candidate or review against a missing
 employee/opening/department returns 400; missing rows return 404.
 
-## Tests
+## 🧪 Tests
 
 ```bash
 cd backend && .venv/bin/python -m pytest tests -q
 ```
 
 29 tests covering every router: seeding, CRUD, filters, duplicate and
-not-found cases, and dashboard aggregates.
+not-found cases, and dashboard aggregates. Each test builds its own app with
+`create_app()` against a fresh temp SQLite file, so the suite is fully isolated
+and needs no network.
 
-## Project structure
+## 🏗️ Architecture
 
-```
-backend/
-  app/
-    main.py          create_app(db_url) factory + module-level app
-    database.py      engine, session factory, FK pragma
-    models.py        ORM models + enums
-    schemas.py       Pydantic request/response models
-    seed.py          demo data
-    routers/         departments, employees, leave, recruitment, reviews, dashboard
-  tests/test_api.py  29 API tests (temp SQLite per test)
-src/
-  App.tsx            nav shell + views
-  components/        DashboardWidget, Directory, Leave, Recruitment, Reviews
-  lib/api.ts         typed API client
-```
+PeopleOS is a React 19 single-page frontend (Vite dev server on :5173) talking
+over a proxied `/api` to a FastAPI backend on :8003 backed by SQLAlchemy 2 and a
+single SQLite file. The backend uses an application-factory pattern — a
+`create_app()` factory with a `Database` object on app state, handed to routers
+through a shared `get_db` dependency that opens one committed session per
+request — and a lifespan hook that creates the tables and seeds demo data only
+when the database is empty, while routers enforce validation with explicit
+400/404 responses. The frontend is a single React component with hash-mirrored
+tabs (no client router) talking to a small typed fetch client over the Vite
+`/api` proxy.
 
-## License
+Full architecture document → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-MIT — see [LICENSE](LICENSE).
+<h3 align="center">Built with Euron Code</h3>
+
+<p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
+
+<p align="center">
+  <a href="https://euron.one"><img src="https://img.shields.io/badge/Euron-learn_with_industry_experts-6d28d9?style=flat" alt="Euron"></a>
+  <a href="https://www.instagram.com/euron_official"><img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
+  <a href="https://www.linkedin.com/company/euronone/posts/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://x.com/euron712"><img src="https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://www.youtube.com/@Euron-official"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
+</p>
 
 ---
 
-<h3 align="center">Built with Euron Code</h3>
-<p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
+## 📚 Table of contents
+
+- [What it does](#-what-it-does)
+- [Screenshots](#%EF%B8%8F-screenshots)
+- [Quick start](#-quick-start)
+- [API](#-api)
+- [Database contract](#%EF%B8%8F-database-contract)
+- [Tests](#-tests)
+- [Architecture](#-architecture)
+- [Architecture (full document)](docs/ARCHITECTURE.md)
+- [Contributing](#-contributing)
+- [License](#-license)
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Please run
+`cd backend && .venv/bin/python -m pytest tests -q` before opening a PR — the
+suite must stay green.
+
+## 📄 License
+
+[MIT](LICENSE) © ENGAGESPHERE TECHNOLOGY PRIVATE LIMITED
