@@ -44,17 +44,20 @@ and performance reviews in one full-stack app.
 
 ## 🖼️ Screenshots
 
-| Dashboard | Employee Directory |
-|---|---|
-| ![Dashboard](docs/assets/screenshots/01-dashboard.png) | ![Directory](docs/assets/screenshots/02-directory.png) |
-
-| Leave Requests | Recruitment |
-|---|---|
-| ![Leave](docs/assets/screenshots/03-leave.png) | ![Recruitment](docs/assets/screenshots/04-recruitment.png) |
-
-| Reviews |
-|---|
-| ![Reviews](docs/assets/screenshots/05-reviews.png) |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/01-dashboard.png" alt="PeopleOS dashboard with headline HR stats"><br><sub><b>Dashboard.</b> Headline stats at a glance — active headcount, departments, pending leave approvals and open positions.</sub></td>
+    <td width="50%"><img src="docs/assets/screenshots/02-directory.png" alt="Employee directory with departments and statuses"><br><sub><b>Employee directory.</b> Every person with department, job title, salary and status (active / on leave / resigned).</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/03-leave.png" alt="Leave requests with approval workflow"><br><sub><b>Leave requests.</b> Leave requests by type (annual, sick, unpaid) with dates, reasons and one-click approve / reject.</sub></td>
+    <td width="50%"><img src="docs/assets/screenshots/04-recruitment.png" alt="Recruitment pipeline with candidates across hiring stages"><br><sub><b>Recruitment.</b> Job openings per department with candidates moving through applied → screening → interview → offer → hired.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/05-reviews.png" alt="Performance review cycles with ratings and feedback"><br><sub><b>Performance reviews.</b> Review cycles with per-employee ratings and manager feedback.</sub></td>
+    <td width="50%"></td>
+  </tr>
+</table>
 
 ## ⚡ Quick start
 
