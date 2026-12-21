@@ -136,6 +136,13 @@ tabs (no client router) talking to a small typed fetch client over the Vite
 
 Full architecture document → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
+### Design decisions
+
+- **Application-factory pattern** — `create_app()` factory with a `Database` object on app state, handed to routers through a shared `get_db` dependency that opens one committed session per request. Every test builds its own app against a fresh temp SQLite file.
+- **Single React component** — hash-mirrored tabs (no client router), one typed fetch client over the Vite `/api` proxy. The frontend is thin views over the backend; no state management library.
+- **Explicit validation** — routers enforce constraints with explicit 400/404 responses (duplicate emails, missing employees, invalid stages). No middleware magic; validation is inline and obvious.
+- **Demo data seeding** — the lifespan hook creates tables and seeds demo data (4 departments, 6 employees, 3 leave requests, 3 openings, 3 candidates, 3 reviews) only when the database is empty. Delete the SQLite file to reset.
+
 <h3 align="center">Built with Euron Code</h3>
 
 <p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
